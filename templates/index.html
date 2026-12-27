@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E-Commerce Sales Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Sales Performance Dashboard</h1>
+      <p id="subtitle">Loading…</p>
+    </div>
+    <div class="actions">
+      <button id="theme" type="button">Dark mode</button>
+      <a id="export" class="btn primary" href="/api/export">Export CSV</a>
+    </div>
+  </header>
+
+  <main>
+    <form id="filters" class="card filters">
+      <div class="presets">
+        <button type="button" data-preset="all" class="active">All time</button>
+        <button type="button" data-preset="2025">2025</button>
+        <button type="button" data-preset="2024">2024</button>
+        <button type="button" data-preset="90">Last 90 days</button>
+        <button type="button" data-preset="30">Last 30 days</button>
+      </div>
+      <label>From <input type="date" id="start"></label>
+      <label>To <input type="date" id="end"></label>
+      <label>Category <select id="category"><option value="">All</option></select></label>
+      <label>Region <select id="region"><option value="">All</option></select></label>
+      <button type="button" id="reset">Reset</button>
+    </form>
+
+    <p id="message" role="alert" hidden></p>
+    <section id="kpis" class="kpis"></section>
+
+    <section class="grid">
+      <article class="card wide"><h2>Monthly revenue &amp; profit</h2><div class="chart"><canvas id="monthly"></canvas></div></article>
+      <article class="card"><h2>Revenue by category <small>click to filter</small></h2><div class="chart"><canvas id="categories"></canvas></div></article>
+      <article class="card"><h2>Top products by revenue</h2><div class="chart"><canvas id="products"></canvas></div></article>
+      <article class="card"><h2>Revenue by region <small>click to filter</small></h2><div class="chart"><canvas id="regions"></canvas></div></article>
+      <article class="card"><h2>Orders by payment method</h2><div class="chart"><canvas id="payments"></canvas></div></article>
+      <article class="card wide"><h2>Order status</h2><div class="chart"><canvas id="status"></canvas></div></article>
+      <article class="card wide">
+        <h2>Category performance</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Category</th><th>Orders</th><th>Units</th><th>Revenue</th><th>Profit</th><th>Margin</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table></div>
+      </article>
+    </section>
+    <footer id="footer"></footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
